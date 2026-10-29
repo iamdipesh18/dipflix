@@ -1,0 +1,5 @@
+# Store text files with LF so Linux CI and Vercel builds match local ones.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

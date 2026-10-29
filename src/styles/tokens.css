@@ -1,0 +1,51 @@
+/*
+ * Design tokens (plan section 4). Every color pair used for text was checked
+ * for at least 4.5:1 contrast; accent colors that fail as text on --bg get an
+ * "-ink" companion for text use.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --bg-elevated: #10172b;
+  --surface: #141b30;
+  --surface-2: #1c2440;
+  --border: #27304f;
+  --text: #f4f1ea;
+  --muted: #9aa3bd;
+  --accent: #ffb547;
+  --accent-hover: #ffc46e;
+  --accent-ink: #1a1203; /* text on --accent */
+  --accent-text: #ffb547; /* accent used as text on --bg */
+  --accent-2: #2dd4bf;
+  --link: #5eead4;
+  --danger: #ff6b6b;
+  --danger-ink: #1f0505;
+  --focus: #ffb547;
+  --scrim: rgb(5 8 18 / 0.72);
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  --hero-fade: linear-gradient(90deg, var(--bg) 0%, rgb(11 16 32 / 0.85) 45%, rgb(11 16 32 / 0.2) 100%);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f4ee;
+  --bg-elevated: #fbf9f5;
+  --surface: #ffffff;
+  --surface-2: #efebe3;
+  --border: #ddd6c8;
+  --text: #1a1f33;
+  --muted: #5b6380;
+  --accent: #d9820b;
+  --accent-hover: #c47409;
+  --accent-ink: #1a1203;
+  --accent-text: #8a4f00;
+  --accent-2: #0f9488;
+  --link: #0b6e65;
+  --danger: #d14343;
+  --danger-ink: #ffffff;
+  --focus: #b86a00;
+  --scrim: rgb(26 31 51 / 0.55);
+  --shadow: 0 10px 30px rgb(26 31 51 / 0.14);
+  --hero-fade: linear-gradient(90deg, var(--bg) 0%, rgb(247 244 238 / 0.88) 45%, rgb(247 244 238 / 0.25) 100%);
+}

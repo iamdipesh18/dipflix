@@ -1,0 +1,291 @@
+{
+  "$comment": "Hand-curated collections. Each item references a TMDB id and media type.",
+  "collections": [
+    {
+      "slug": "free-on-dipflix",
+      "title": "Free on Dipflix",
+      "tagline": "Open movies and public-domain classics, streaming in full.",
+      "description": "Every title here plays in full on Dipflix, legally: Blender Foundation open movies under Creative Commons, and classics that have entered the public domain in the United States.",
+      "tone": "amber",
+      "items": [
+        {
+          "id": 900001,
+          "mediaType": "tv"
+        },
+        {
+          "id": 10378,
+          "mediaType": "movie"
+        },
+        {
+          "id": 45745,
+          "mediaType": "movie"
+        },
+        {
+          "id": 133701,
+          "mediaType": "movie"
+        },
+        {
+          "id": 9761,
+          "mediaType": "movie"
+        },
+        {
+          "id": 406956,
+          "mediaType": "movie"
+        },
+        {
+          "id": 10331,
+          "mediaType": "movie"
+        },
+        {
+          "id": 961,
+          "mediaType": "movie"
+        },
+        {
+          "id": 3085,
+          "mediaType": "movie"
+        },
+        {
+          "id": 20367,
+          "mediaType": "movie"
+        },
+        {
+          "id": 10513,
+          "mediaType": "movie"
+        },
+        {
+          "id": 24452,
+          "mediaType": "movie"
+        }
+      ]
+    },
+    {
+      "slug": "weekend-picks",
+      "title": "Weekend picks",
+      "tagline": "Big, satisfying films for a slow Saturday.",
+      "description": "Long enough to sink into, good enough to rewatch. Our go-to list when there is nowhere to be.",
+      "tone": "teal",
+      "items": [
+        {
+          "id": 157336,
+          "mediaType": "movie"
+        },
+        {
+          "id": 27205,
+          "mediaType": "movie"
+        },
+        {
+          "id": 120467,
+          "mediaType": "movie"
+        },
+        {
+          "id": 545611,
+          "mediaType": "movie"
+        },
+        {
+          "id": 76341,
+          "mediaType": "movie"
+        },
+        {
+          "id": 438631,
+          "mediaType": "movie"
+        },
+        {
+          "id": 546554,
+          "mediaType": "movie"
+        },
+        {
+          "id": 496243,
+          "mediaType": "movie"
+        },
+        {
+          "id": 105,
+          "mediaType": "movie"
+        },
+        {
+          "id": 329,
+          "mediaType": "movie"
+        }
+      ]
+    },
+    {
+      "slug": "short-and-sharp",
+      "title": "Short and sharp",
+      "tagline": "Under 100 minutes, no filler.",
+      "description": "Tight, confident storytelling for nights when you want a whole film and a full night's sleep.",
+      "tone": "rose",
+      "items": [
+        {
+          "id": 14337,
+          "mediaType": "movie"
+        },
+        {
+          "id": 220289,
+          "mediaType": "movie"
+        },
+        {
+          "id": 45612,
+          "mediaType": "movie"
+        },
+        {
+          "id": 76,
+          "mediaType": "movie"
+        },
+        {
+          "id": 862,
+          "mediaType": "movie"
+        },
+        {
+          "id": 346648,
+          "mediaType": "movie"
+        },
+        {
+          "id": 244786,
+          "mediaType": "movie"
+        },
+        {
+          "id": 961,
+          "mediaType": "movie"
+        },
+        {
+          "id": 20367,
+          "mediaType": "movie"
+        }
+      ]
+    },
+    {
+      "slug": "mind-benders",
+      "title": "Mind-benders",
+      "tagline": "Films that keep working on you after the credits.",
+      "description": "Puzzle boxes, time loops and unreliable memories. Pay attention; it is all a clue.",
+      "tone": "violet",
+      "items": [
+        {
+          "id": 77,
+          "mediaType": "movie"
+        },
+        {
+          "id": 27205,
+          "mediaType": "movie"
+        },
+        {
+          "id": 329865,
+          "mediaType": "movie"
+        },
+        {
+          "id": 264660,
+          "mediaType": "movie"
+        },
+        {
+          "id": 38,
+          "mediaType": "movie"
+        },
+        {
+          "id": 206487,
+          "mediaType": "movie"
+        },
+        {
+          "id": 11324,
+          "mediaType": "movie"
+        },
+        {
+          "id": 577922,
+          "mediaType": "movie"
+        },
+        {
+          "id": 70523,
+          "mediaType": "tv"
+        },
+        {
+          "id": 95396,
+          "mediaType": "tv"
+        }
+      ]
+    },
+    {
+      "slug": "binge-worthy",
+      "title": "Binge-worthy series",
+      "tagline": "Clear your calendar.",
+      "description": "Series with the kind of cliffhangers that make 'one more episode' a lie.",
+      "tone": "sky",
+      "items": [
+        {
+          "id": 1396,
+          "mediaType": "tv"
+        },
+        {
+          "id": 60059,
+          "mediaType": "tv"
+        },
+        {
+          "id": 66732,
+          "mediaType": "tv"
+        },
+        {
+          "id": 87108,
+          "mediaType": "tv"
+        },
+        {
+          "id": 76331,
+          "mediaType": "tv"
+        },
+        {
+          "id": 136315,
+          "mediaType": "tv"
+        },
+        {
+          "id": 100088,
+          "mediaType": "tv"
+        },
+        {
+          "id": 94605,
+          "mediaType": "tv"
+        }
+      ]
+    },
+    {
+      "slug": "family-night",
+      "title": "Family night",
+      "tagline": "Something everyone on the sofa will love.",
+      "description": "Animated favourites and gentle adventures that work for every age in the room.",
+      "tone": "lime",
+      "items": [
+        {
+          "id": 129,
+          "mediaType": "movie"
+        },
+        {
+          "id": 8392,
+          "mediaType": "movie"
+        },
+        {
+          "id": 14160,
+          "mediaType": "movie"
+        },
+        {
+          "id": 150540,
+          "mediaType": "movie"
+        },
+        {
+          "id": 354912,
+          "mediaType": "movie"
+        },
+        {
+          "id": 10681,
+          "mediaType": "movie"
+        },
+        {
+          "id": 346648,
+          "mediaType": "movie"
+        },
+        {
+          "id": 82728,
+          "mediaType": "tv"
+        },
+        {
+          "id": 246,
+          "mediaType": "tv"
+        }
+      ]
+    }
+  ]
+}
