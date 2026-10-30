@@ -1,8 +1,9 @@
 # Dipflix
 
 A streaming-style web app built on [TMDB](https://www.themoviedb.org/) data: browse films and series,
-watch trailers, play titles from your own sources, and keep profiles, My List and Continue Watching
-in the browser. Frontend only: Vite, React 18, TypeScript, TanStack Query, Tailwind CSS v4, Radix UI.
+watch trailers, stream titles by their TMDB id, play your own files, and keep profiles, My List and
+Continue Watching in the browser. Runs locally. Vite, React 18, TypeScript, TanStack Query,
+Tailwind CSS v4, Radix UI.
 
 ## Quick start
 
@@ -31,11 +32,10 @@ works out of the box. Get a free key at <https://www.themoviedb.org/settings/api
 | `VITE_APP_NAME`            | no       | Display name, defaults to `Dipflix`.                                |
 | `VITE_USE_MOCKS`           | no       | `true` forces demo data.                                            |
 | `VITE_ENABLE_HOSTED_VIDEO` | no       | `false` turns off the hosted-video provider.                        |
-| `VITE_ENABLE_MULTIEMBED`   | no       | Local experiments only: honoured by `npm run dev`, never in builds. |
 | `MEDIA_DIR`                | no       | Folder of your own videos, served by the local dev server only.     |
 
-Anything prefixed `VITE_` is compiled into the browser bundle, so treat it as public. A TMDB key is
-designed for client use; put it behind a proxy before any commercial launch.
+`npm run dev` and `npm run build` + `npm run preview` behave the same: every source, including the
+online stream and your media folder, works in both.
 
 ## Scripts
 
@@ -61,17 +61,5 @@ src/
   lib/          helpers: storage, toast, strings (all UI text), formatting
   styles/       design tokens and global CSS
 e2e/            Playwright specs
-vite-plugins/   local media server and robots/sitemap generation
+vite-plugins/   local media server (MEDIA_DIR)
 ```
-
-## Deploying to Vercel
-
-1. Import this repository in Vercel. The framework (Vite), build command and output directory are
-   read from `vercel.json`.
-2. In **Project → Settings → Environment Variables**, add `VITE_TMDB_API_KEY` (and any optional
-   variables above) for Production and Preview.
-3. Deploy. `vercel.json` already handles client-side routing, caching and security headers.
-
-CI (`.github/workflows/ci.yml`) runs lint, type-check, unit tests and a build on every push to
-`main`, plus the browser tests on pull requests. Add `VITE_TMDB_API_KEY` as a repository secret for
-the build step.

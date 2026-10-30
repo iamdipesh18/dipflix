@@ -64,7 +64,7 @@ const lenientMultiItem = z.pipe(
   }),
 )
 
-export function paged<T extends z.ZodMiniType>(item: T) {
+function paged<T extends z.ZodMiniType>(item: T) {
   return z.object({
     page: z.number(),
     total_pages: z.number(),
@@ -182,7 +182,7 @@ export const tvDetailSchema = z.object({
   content_ratings: z.optional(z.object({ results: z.array(z.object({ iso_3166_1: z.string(), rating: str })) })),
 })
 
-export const episodeSchema = z.object({
+const episodeSchema = z.object({
   id: z.number(),
   episode_number: z.number(),
   season_number: z.number(),

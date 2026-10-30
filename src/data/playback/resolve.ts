@@ -53,14 +53,14 @@ export function pickTrailer(videos: Video[] | undefined): Video | null {
   return [...yt].sort((a, b) => rank(a) - rank(b))[0] ?? null
 }
 
-export function hasProviders(region: ProviderRegion | null | undefined): region is ProviderRegion {
+function hasProviders(region: ProviderRegion | null | undefined): region is ProviderRegion {
   if (!region) return false
   return Boolean(
     region.flatrate?.length || region.free?.length || region.ads?.length || region.rent?.length || region.buy?.length,
   )
 }
 
-export function librarySource(entry: LibraryEntry): PlaybackSource & { kind: 'hls' | 'mp4' } {
+function librarySource(entry: LibraryEntry): PlaybackSource & { kind: 'hls' | 'mp4' } {
   return {
     kind: entry.type,
     id: `library:${entry.url}`,

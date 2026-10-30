@@ -154,23 +154,3 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 
 /* ---------- Section heading ---------- */
 
-export function SectionHeading({
-  id,
-  children,
-  action,
-  className,
-}: {
-  id?: string
-  children: ReactNode
-  action?: ReactNode
-  className?: string
-}) {
-  return (
-    <div className={cn('mb-3 flex items-end justify-between gap-4', className)}>
-      <h2 id={id} className="font-display text-xl font-semibold sm:text-2xl">
-        {children}
-      </h2>
-      {action}
-    </div>
-  )
-}

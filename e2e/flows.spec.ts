@@ -67,16 +67,17 @@ test('4. series: pick season 2, episode 3, finish it, accept the next episode', 
   await expect(page).toHaveURL(/s=2&e=4/)
 })
 
-test('5. no source: trailer and where-to-watch instead of a broken Play button', async ({ page }) => {
+test('5. online stream: any TMDB title plays from its id', async ({ page }) => {
+  // A stub stream page, so the test does not depend on the provider being reachable.
+  await page.route('https://multiembed.mov/**', (r) =>
+    r.fulfill({ contentType: 'text/html', body: '<html><body style="background:#000"></body></html>' }),
+  )
   await createProfile(page)
   await page.goto('/movie/27205')
   await expect(page.getByRole('heading', { level: 1, name: 'Inception' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Play', exact: true })).toHaveCount(0)
-  await expect(page.getByText("Dipflix can't stream this title")).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Where to watch' })).toBeVisible()
-  // The watch route explains instead of failing.
-  await page.goto('/watch/movie/27205')
-  await expect(page.getByRole('heading', { name: 'No source found for this title' })).toBeVisible()
+  await page.getByRole('link', { name: 'Play', exact: true }).first().click()
+  await expect(page).toHaveURL(/\/watch\/movie\/27205/)
+  await expect(page.locator('iframe')).toHaveAttribute('src', /multiembed\.mov\/\?video_id=27205&tmdb=1/)
 })
 
 test('filters live in the URL and survive a reload', async ({ page }) => {

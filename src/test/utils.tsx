@@ -6,7 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { config } from '@/config'
 import { storage } from '@/lib/storage'
 
-export function testQueryClient() {
+function testQueryClient() {
   return new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } })
 }
 

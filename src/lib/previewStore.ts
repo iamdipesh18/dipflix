@@ -12,7 +12,7 @@ import type { TitleSummary } from '@/data/tmdb/types'
  *    the user clicked into. Stays until Escape, the close button, or a click
  *    outside the panel.
  */
-export const HOVER_CLOSE_DELAY_MS = 300
+const HOVER_CLOSE_DELAY_MS = 300
 
 type Mode = 'hover' | 'pinned'
 

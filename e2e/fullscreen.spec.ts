@@ -27,6 +27,7 @@ test('embed player: full screen keeps the exit button reachable', async ({ page 
   )
   await createProfile(page)
   await page.goto('/movie/27205')
+  await page.getByText('Add your own source').click()
   await page.getByLabel('Add a stream link').fill('https://www.youtube.com/watch?v=aqz-KE-bpKQ')
   await page.getByRole('button', { name: 'Add', exact: true }).click()
   await page.getByRole('link', { name: /Play from YouTube embed/ }).click()

@@ -3,7 +3,7 @@
  * TMDB response shape so they flow through the same schemas and screens.
  * Ids from 900000 upward are reserved for originals.
  */
-export const ORIGINALS_ID_MIN = 900000
+const ORIGINALS_ID_MIN = 900000
 
 export function isOriginalId(id: number) {
   return id >= ORIGINALS_ID_MIN

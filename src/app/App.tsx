@@ -8,7 +8,7 @@ import { useMediaQuery } from '@/lib/hooks'
 import { LazyToaster } from '@/lib/toast'
 import { createRouter } from './router'
 
-export function createQueryClient() {
+function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {

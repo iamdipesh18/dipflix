@@ -160,7 +160,7 @@ export function useTitles(refs: { id: number; mediaType: MediaType }[]) {
   })
 }
 
-export function prefetchDetail(qc: QueryClient, t: Pick<TitleSummary, 'id' | 'mediaType'>) {
+function prefetchDetail(qc: QueryClient, t: Pick<TitleSummary, 'id' | 'mediaType'>) {
   return qc.prefetchQuery({
     queryKey: keys.detail(t.mediaType, t.id),
     queryFn: ({ signal }) => getDetail(t.mediaType, t.id, signal),

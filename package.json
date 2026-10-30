@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Dipflix v0.1: a frontend-only streaming-style site built on TMDB data and legally playable films.",
+  "description": "Dipflix: a local streaming-style app built on TMDB data.",
   "scripts": {
     "dev": "vite",
     "dev:mocks": "vite --mode mocks",
@@ -14,8 +14,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test",
-    "subtitles": "node scripts/fetch-subtitles.mjs"
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

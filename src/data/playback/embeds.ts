@@ -4,7 +4,7 @@
  * says which controls the embedded player exposes to us (cross-origin
  * iframes cannot be seeked, timed or subtitled from the parent page).
  *
- * Deliberately not supported: "TMDB id -> iframe" aggregator templates.
+ * These cover pasted links; the TMDB-id MultiEmbed source lives in multiembed.ts.
  */
 
 export interface EmbedCapabilities {
@@ -28,7 +28,7 @@ const caps: EmbedCapabilities = { progress: false, fullscreen: true, ownControls
 
 const YT_ID = /^[\w-]{11}$/
 
-export const EMBED_ADAPTERS: EmbedAdapter[] = [
+const EMBED_ADAPTERS: EmbedAdapter[] = [
   {
     id: 'youtube',
     label: 'YouTube',

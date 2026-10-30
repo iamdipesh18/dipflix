@@ -57,7 +57,7 @@ export async function getList(name: ListName, page = 1, signal?: Signal): Promis
   return toPaged(raw, raw.results.map(fromTv).filter((t) => keepTitle(t)))
 }
 
-export function discoverParams(type: MediaType, f: DiscoverFilters, page: number) {
+function discoverParams(type: MediaType, f: DiscoverFilters, page: number) {
   const isMovie = type === 'movie'
   let sort = f.sort || 'popularity.desc'
   if (!isMovie) sort = sort.replace('primary_release_date', 'first_air_date').replace('title.', 'name.')
@@ -163,6 +163,3 @@ export function getDetail(type: MediaType, id: number, signal?: Signal) {
 }
 
 /** Dipflix Originals as list items, for the Free on Dipflix row. */
-export function originalSummaries(): TitleSummary[] {
-  return originalItems.map(fromTv)
-}

@@ -7,7 +7,7 @@ import { strings } from '@/lib/strings'
 import { cn } from '@/lib/utils'
 import { Button } from './ui/Button'
 
-export function errorMessage(error: unknown): string {
+function errorMessage(error: unknown): string {
   if (isTmdbError(error)) {
     if (error.isAuth) return strings.states.authError
     if (error.status === 429) return strings.states.rateLimited

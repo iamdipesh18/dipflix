@@ -4,7 +4,6 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { localMedia } from './vite-plugins/localMedia'
-import { siteFiles } from './vite-plugins/siteFiles'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -13,7 +12,6 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       localMedia(env.MEDIA_DIR),
-      siteFiles(env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL),
     ],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

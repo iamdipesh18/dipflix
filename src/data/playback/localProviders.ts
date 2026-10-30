@@ -59,19 +59,17 @@ const mediaFileSchema = z.object({
 const indexSchema = z.object({ enabled: z.boolean(), root: z.optional(z.string()), files: z.array(mediaFileSchema) })
 export type MediaIndex = z.infer<typeof indexSchema> & {
   parsed: (z.infer<typeof mediaFileSchema> & { meta: ParsedMedia })[]
-  /** False on static hosting (e.g. Vercel): there is no local media server at all. */
-  supported?: boolean
 }
 
-const EMPTY_INDEX: MediaIndex = { enabled: false, files: [], parsed: [], supported: false }
+const EMPTY_INDEX: MediaIndex = { enabled: false, files: [], parsed: [] }
 
 async function fetchIndex(refresh = false): Promise<MediaIndex> {
   try {
     const res = await fetch(`/__media/index.json${refresh ? '?refresh=1' : ''}`, { headers: { accept: 'application/json' } })
-    // Static hosting (no dev server) answers with index.html or 404: the folder is simply off.
+    // Anything but the media server's JSON (e.g. a plain static server): the folder is simply off.
     if (!res.ok || !res.headers.get('content-type')?.includes('json')) return EMPTY_INDEX
     const data = indexSchema.parse(await res.json())
-    return { ...data, supported: true, parsed: data.files.map((f) => ({ ...f, meta: parseMediaPath(f.path) })) }
+    return { ...data, parsed: data.files.map((f) => ({ ...f, meta: parseMediaPath(f.path) })) }
   } catch {
     return EMPTY_INDEX
   }
@@ -232,13 +230,6 @@ export function addDeviceFile(key: string, file: File) {
   const old = deviceFiles.get(key)
   if (old) URL.revokeObjectURL(old.url)
   deviceFiles.set(key, { name: file.name, size: file.size, url: URL.createObjectURL(file) })
-  emit()
-}
-
-export function removeDeviceFile(key: string) {
-  const old = deviceFiles.get(key)
-  if (old) URL.revokeObjectURL(old.url)
-  deviceFiles.delete(key)
   emit()
 }
 

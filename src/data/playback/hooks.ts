@@ -1,6 +1,5 @@
 import { useQueries, useQuery } from '@tanstack/react-query'
 import { z } from '@/lib/zod'
-import { config } from '@/config'
 import { storage } from '@/lib/storage'
 import type { MediaType, TitleDetail } from '@/data/tmdb/types'
 import { findArchiveCopy, isEligible, type MatchTarget } from './archive'
@@ -198,9 +197,7 @@ export function useSources(
       'media-folder': index.isLoading
         ? 'checking'
         : !index.data?.enabled
-          ? index.data?.supported
-            ? 'off'
-            : 'na'
+          ? 'off'
           : byProvider['media-folder'].length
             ? 'found'
             : 'none',
@@ -219,7 +216,7 @@ export function useSources(
           : canSearchArchive
             ? 'none'
             : 'na',
-      multiembed: !config.multiEmbed ? 'off' : byProvider.multiembed.length ? 'found' : 'na',
+      multiembed: byProvider.multiembed.length ? 'found' : 'na',
     }
     const order: ProviderId[] = [
       'device',
@@ -258,18 +255,6 @@ export function useSources(
   ])
 }
 
-/** Back-compat wrapper: the best source plus the lookup state. */
-export function usePlaybackSource(
-  detail: TitleDetail | undefined,
-  mediaType: MediaType,
-  id: number,
-  season?: number,
-  episode?: number,
-) {
-  const { source, checking, sources, statuses } = useSources(detail, mediaType, id, season, episode)
-  return { source, checking, sources, statuses }
-}
-
 /** Season order with specials (season 0) last, so Play starts at S1E1, not a special. */
 export function compareEpisodes(
   a: { season: number; episode: number },
@@ -297,7 +282,7 @@ export function usePlayableEpisodes(detail: TitleDetail | undefined, id: number)
       ...linkedEpisodes(links.data, id),
       ...deviceEpisodes(id),
       // MultiEmbed can play any episode TMDB lists (specials, season 0, excluded).
-      ...(config.multiEmbed && detail?.tv
+      ...(detail?.tv
         ? detail.tv.seasons
             .filter((s) => s.season_number > 0)
             .flatMap((s) =>

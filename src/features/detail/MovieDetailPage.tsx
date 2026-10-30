@@ -3,7 +3,7 @@ import { NotFound } from '@/components/NotFound'
 import { Row } from '@/components/Row'
 import { ErrorState, PendingState } from '@/components/states'
 import { config } from '@/config'
-import { usePlaybackSource } from '@/data/playback/hooks'
+import { useSources } from '@/data/playback/hooks'
 import { pickTrailer } from '@/data/playback/resolve'
 import { isTmdbError } from '@/data/tmdb/client'
 import { useMovieDetail } from '@/data/tmdb/hooks'
@@ -21,7 +21,7 @@ export default function MovieDetailPage() {
   const q = useMovieDetail(id)
   const progress = useTitleProgress(id, 'movie')[0]
   const d = q.data
-  const { source, checking, sources, statuses } = usePlaybackSource(d, 'movie', id)
+  const { source, checking, sources, statuses } = useSources(d, 'movie', id)
   usePageMeta(d ? `${d.title}${d.year ? ` (${d.year})` : ''}` : undefined, d?.overview, tmdbImage(d?.backdropPath, 'w780'))
 
   if (!Number.isFinite(id) || id <= 0) return <NotFound />

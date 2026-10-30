@@ -10,7 +10,7 @@ const prefix = config.storagePrefix
 const CORRUPT_SUFFIX = ':corrupt'
 
 /** Map-backed Storage used when the browser refuses localStorage: data lives for this tab only. */
-export function createMemoryStorage(): Storage {
+function createMemoryStorage(): Storage {
   const data = new Map<string, string>()
   return {
     get length() {

@@ -189,7 +189,7 @@ export function pickFiles(files: ArchiveFile[], runtimeMin: number | null) {
 }
 
 /** archive.org can hang for a long time; a slow answer counts as "not found". */
-export const ARCHIVE_TIMEOUT_MS = 8_000
+const ARCHIVE_TIMEOUT_MS = 8_000
 
 /** The caller's signal combined with a timeout. `timedOut()` tells the two causes apart. */
 function withTimeout(signal: AbortSignal | undefined, ms: number) {

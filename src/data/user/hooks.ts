@@ -17,7 +17,7 @@ import {
  * TanStack Query hooks over the repositories. Components use these and never
  * touch storage directly (plan section 9).
  */
-export const userKeys = {
+const userKeys = {
   all: ['user'] as const,
   profiles: ['user', 'profiles'] as const,
   settings: ['user', 'settings'] as const,
@@ -115,7 +115,7 @@ export function useToggleList() {
 
 /* ---------- progress / continue watching ---------- */
 
-export function useProgress() {
+function useProgress() {
   const pid = useActiveProfile()?.id
   return useQuery({
     queryKey: userKeys.progress(pid ?? 'none'),
@@ -200,7 +200,7 @@ export function useProgressMutations() {
 
 /* ---------- ratings ---------- */
 
-export function useRatings() {
+function useRatings() {
   const pid = useActiveProfile()?.id
   return useQuery({
     queryKey: userKeys.ratings(pid ?? 'none'),

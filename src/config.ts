@@ -14,11 +14,6 @@ export const config = {
   useMocks: env.VITE_USE_MOCKS === 'true' || !env.VITE_TMDB_API_KEY,
   /** Hosted-video provider (src/data/content/hosted.json). Set VITE_ENABLE_HOSTED_VIDEO=false to turn it off. */
   hostedVideo: env.VITE_ENABLE_HOSTED_VIDEO !== 'false',
-  /**
-   * MultiEmbed iframe provider (src/data/playback/multiembed.ts): local experiments only.
-   * Needs VITE_ENABLE_MULTIEMBED=true and the dev server; production builds never include it.
-   */
-  multiEmbed: env.DEV && env.VITE_ENABLE_MULTIEMBED === 'true',
   limits: {
     maxProfiles: 5,
     recentSearches: 8,
